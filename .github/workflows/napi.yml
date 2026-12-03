@@ -89,8 +89,10 @@ jobs:
           pattern: microbe-*
       - name: Stage the platform packages, then the main package
         working-directory: napi
+        # npm refuses a prerelease without an explicit tag. Every version so far is a beta,
+        # and `latest` has to move off each package's 0.0.0 placeholder.
         run: |
           set -euo pipefail
-          for d in dist/microbe-*; do (cd "$d" && npm stage publish --provenance --access public); done
+          for d in dist/microbe-*; do (cd "$d" && npm stage publish --provenance --access public --tag latest); done
           cp ../LICENSE .
-          npm stage publish --provenance --access public
+          npm stage publish --provenance --access public --tag latest
