@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-beta.1 — 2026-11-09
+## 0.1.0-beta.1 — 2026-12-14
 
 First published version.
 
