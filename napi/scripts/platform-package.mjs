@@ -22,7 +22,8 @@ const pkg = {
   files: [`microbe.${platform}.node`, "LICENSE"],
   os: [os],
   cpu: [cpu],
-  ...(libc ? { libc: [libc] } : {}),
+  // A Linux package names its libc either way, so npm on Alpine skips the glibc one too.
+  ...(os === "linux" ? { libc: [libc ?? "glibc"] } : {}),
 };
 fs.writeFileSync(path.join(out, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
 console.log(`${pkg.name}@${version} -> ${out}`);
