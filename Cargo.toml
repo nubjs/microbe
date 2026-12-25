@@ -10,7 +10,8 @@
 # (`--features tls`) and the default build reaches the network through a client the host
 # already has — see src/transport.rs.
 [package]
-name = "microbe"
+# `microbe` on crates.io belongs to an unrelated project. The library and the binary keep the name.
+name = "microbe-npm"
 version = "0.1.0-beta.1"
 edition = "2024"
 rust-version = "1.88"
@@ -51,6 +52,9 @@ ureq = { version = "3", default-features = false, features = ["gzip", "native-tl
 
 [target.'cfg(not(any(target_os = "macos", target_os = "windows")))'.dependencies]
 ureq = { version = "3", default-features = false, features = ["gzip", "rustls"], optional = true }
+
+[lib]
+name = "microbe"
 
 [[bin]]
 name = "microbe"
