@@ -18,8 +18,8 @@ microbe install-manifest package.json --dir /tmp/tools   # its `dependencies` ma
 ## Install
 
 ```sh
-cargo add microbe                 # the library
-cargo install microbe             # the `microbe` binary
+cargo add microbe-npm             # the library, imported as `microbe`
+cargo install microbe-npm         # the `microbe` binary
 npm install @nubjs/microbe        # the Node-API addon; the platform build is an optional dependency
 ```
 
